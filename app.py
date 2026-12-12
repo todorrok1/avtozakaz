@@ -1,7 +1,7 @@
 import os
 import re
 import sqlite3
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from flask import (Flask, flash, g, redirect, render_template, request,
                    session, url_for)
