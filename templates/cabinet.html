@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои заявки — АвтоЗаказ{% endblock %}
+
+{% block content %}
+<section class="wrap page-head page-head--row">
+    <div>
+        <h1>Личный кабинет</h1>
+        <p>{{ user['fio'] }} · {{ user['email'] }} · {{ user['phone'] }}</p>
+    </div>
+    <a class="btn btn--primary" href="{{ url_for('cars') }}">Новая заявка</a>
+</section>
+
+<section class="wrap">
+    {% if rows %}
+        <div class="apps">
+            {% for a in rows %}
+                <article class="app-row">
+                    <img src="{{ url_for('static', filename='img/cars/' + a['image']) }}" alt="{{ a['car_name'] }}">
+                    <div class="app-row__main">
+                        <h3>{{ a['car_name'] }}</h3>
+                        <p class="muted">
+                            Начало аренды: {{ a['start_at']|ru_dt }}<br>
+                            {{ a['pickup'] }}{% if a['address'] %} — {{ a['address'] }}{% endif %}
+                        </p>
+                    </div>
+                    <div class="app-row__meta">
+                        <span class="status status--{{ a['status'] }}">{{ a['status'] }}</span>
+                        <span class="muted">{{ a['payment'] }}</span>
+                        <span class="price">{{ a['price']|money }}<small>/сутки</small></span>
+                    </div>
+                    <div class="app-row__side">
+                        <span class="muted">Заявка №{{ a['id'] }}</span>
+                        <span class="muted">{{ a['created_at'] }}</span>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty">
+            <h3>Заявок пока нет</h3>
+            <p>Выберите автомобиль в каталоге — заявка появится здесь сразу после отправки.</p>
+            <a class="btn btn--primary" href="{{ url_for('cars') }}">Перейти в каталог</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

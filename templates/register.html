@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация — АвтоЗаказ{% endblock %}
+
+{% block content %}
+<section class="auth wrap">
+    <div class="auth__side">
+        <h1>Создание аккаунта</h1>
+        <p>Аккаунт нужен, чтобы оформлять заявки на аренду и следить за их статусом.</p>
+        <ul class="auth__list">
+            <li>Данные хранятся в базе портала</li>
+            <li>Пароль хранится в зашифрованном виде</li>
+            <li>Заявки можно отслеживать в личном кабинете</li>
+        </ul>
+    </div>
+    <form class="form card" method="post" novalidate>
+        <label>
+            Логин
+            <input type="text" name="login" value="{{ values['login'] }}" autocomplete="username"
+                   class="{% if errors['login'] %}invalid{% endif %}" required>
+            <small>Латиница и цифры, не менее 6 символов</small>
+            {% if errors['login'] %}<em class="field-error">{{ errors['login'] }}</em>{% endif %}
+        </label>
+        <label>
+            Пароль
+            <input type="password" name="password" autocomplete="new-password"
+                   class="{% if errors['password'] %}invalid{% endif %}" required>
+            <small>Не менее 8 символов</small>
+            {% if errors['password'] %}<em class="field-error">{{ errors['password'] }}</em>{% endif %}
+        </label>
+        <label>
+            Повторите пароль
+            <input type="password" name="password2" autocomplete="new-password"
+                   class="{% if errors['password2'] %}invalid{% endif %}" required>
+            {% if errors['password2'] %}<em class="field-error">{{ errors['password2'] }}</em>{% endif %}
+        </label>
+        <label>
+            ФИО
+            <input type="text" name="fio" value="{{ values['fio'] }}" placeholder="Иванов Иван Иванович"
+                   class="{% if errors['fio'] %}invalid{% endif %}" required>
+            <small>Кириллица и пробелы</small>
+            {% if errors['fio'] %}<em class="field-error">{{ errors['fio'] }}</em>{% endif %}
+        </label>
+        <label>
+            Телефон
+            <input type="tel" name="phone" id="phone" value="{{ values['phone'] }}" placeholder="8(999)123-45-67"
+                   class="{% if errors['phone'] %}invalid{% endif %}" required>
+            <small>Формат: 8(XXX)XXX-XX-XX</small>
+            {% if errors['phone'] %}<em class="field-error">{{ errors['phone'] }}</em>{% endif %}
+        </label>
+        <label>
+            Электронная почта
+            <input type="email" name="email" value="{{ values['email'] }}" placeholder="name@mail.ru"
+                   class="{% if errors['email'] %}invalid{% endif %}" required>
+            {% if errors['email'] %}<em class="field-error">{{ errors['email'] }}</em>{% endif %}
+        </label>
+        <button class="btn btn--primary btn--wide" type="submit">Создать пользователя</button>
+        <p class="form-link">Уже зарегистрированы? <a href="{{ url_for('login') }}">Вход</a></p>
+    </form>
+</section>
+{% endblock %}

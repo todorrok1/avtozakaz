@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ car['name'] }} — АвтоЗаказ{% endblock %}
+
+{% block content %}
+<section class="wrap car-page">
+    <div class="car-page__media">
+        <img src="{{ url_for('static', filename='img/cars/' + car['image']) }}" alt="{{ car['name'] }}">
+    </div>
+    <div class="car-page__info">
+        <span class="class-pill class-pill--{{ car['car_class'] }}">{{ car['car_class'] }}</span>
+        <h1>{{ car['name'] }}</h1>
+        <p class="muted">{{ car['description'] }}</p>
+        <ul class="spec-list">
+            <li><span>Кузов</span><b>{{ car['body_type'] }}</b></li>
+            <li><span>Характеристики</span><b>{{ car['specs'] }}</b></li>
+            <li><span>Цена аренды</span><b>{{ car['price']|money }} / сутки</b></li>
+        </ul>
+
+        {% if user %}
+            <form class="booking-form" method="post" action="{{ url_for('booking') }}">
+                <input type="hidden" name="car_id" value="{{ car['id'] }}">
+                <h2>Оформление заявки</h2>
+                <label>
+                    Дата и время начала аренды
+                    <input type="datetime-local" name="start_at" required>
+                </label>
+                <label>
+                    Способ получения
+                    <select name="pickup" id="pickup" required>
+                        {% for p in pickups %}
+                            <option value="{{ p }}">{{ p }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label id="address-field" hidden>
+                    Адрес доставки
+                    <input type="text" name="address" placeholder="Город, улица, дом, квартира">
+                </label>
+                <label>
+                    Способ оплаты
+                    <select name="payment" required>
+                        {% for p in payments %}
+                            <option value="{{ p }}">{{ p }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <button class="btn btn--primary btn--wide" type="submit">Отправить заявку</button>
+                <p class="form-note">Заявка поступит администратору. Статус отслеживайте в разделе «Мои заявки».</p>
+            </form>
+        {% else %}
+            <div class="notice">
+                <h3>Для бронирования нужен аккаунт</h3>
+                <p>Войдите или зарегистрируйтесь — это займёт не больше минуты.</p>
+                <div class="notice__actions">
+                    <a class="btn btn--primary" href="{{ url_for('login') }}">Войти</a>
+                    <a class="btn btn--ghost" href="{{ url_for('register') }}">Регистрация</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Автомобили — АвтоЗаказ{% endblock %}
+
+{% block content %}
+<section class="page-head wrap">
+    <h1>Автомобили в аренду</h1>
+    <p>Все машины проходят техобслуживание перед каждой выдачей. Цена указана за сутки.</p>
+</section>
+
+<section class="wrap catalog">
+    <form class="filters" method="get" action="{{ url_for('cars') }}">
+        <label>
+            Класс
+            <select name="class">
+                <option value="">Любой</option>
+                {% for c in classes %}
+                    <option value="{{ c }}" {% if c == car_class %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Кузов
+            <select name="body">
+                <option value="">Любой</option>
+                {% for b in bodies %}
+                    <option value="{{ b }}" {% if b == body %}selected{% endif %}>{{ b }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="filters__search">
+            Поиск
+            <input type="search" name="q" value="{{ q }}" placeholder="Название модели">
+        </label>
+        <div class="filters__actions">
+            <button class="btn btn--primary" type="submit">Подобрать</button>
+            <a class="btn btn--ghost" href="{{ url_for('cars') }}">Сбросить</a>
+        </div>
+    </form>
+
+    <p class="muted catalog__count">Найдено: {{ rows|length }}</p>
+
+    {% if rows %}
+        <div class="cars-grid">
+            {% for car in rows %}
+                <article class="car-card">
+                    <a href="{{ url_for('car', car_id=car['id']) }}" class="car-card__media">
+                        <img src="{{ url_for('static', filename='img/cars/' + car['image']) }}" alt="{{ car['name'] }}">
+                    </a>
+                    <div class="car-card__body">
+                        <div class="car-card__title">
+                            <h3><a href="{{ url_for('car', car_id=car['id']) }}">{{ car['name'] }}</a></h3>
+                            <span class="tag">{{ car['body_type'] }}</span>
+                        </div>
+                        <p class="class-pill class-pill--{{ car['car_class'] }}">{{ car['car_class'] }}</p>
+                        <p class="muted">{{ car['description'] }}</p>
+                        <div class="car-card__foot">
+                            <span class="price">{{ car['price']|money }}<small>/сутки</small></span>
+                            <a class="btn btn--small" href="{{ url_for('car', car_id=car['id']) }}">Забронировать</a>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty">
+            <h3>Подходящих машин не нашлось</h3>
+            <p>Попробуйте изменить фильтры или сбросить их.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

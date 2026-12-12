@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="wrap hero__inner">
+        <div class="hero__text">
+            <p class="eyebrow">Прокат без лишних формальностей</p>
+            <h1>Машина нужного класса — уже через час</h1>
+            <p class="lead">
+                Выберите автомобиль по классу и типу кузова, укажите дату и время начала
+                аренды. Заберите в пункте выдачи или закажите доставку по адресу.
+            </p>
+            <div class="hero__actions">
+                <a class="btn btn--primary" href="{{ url_for('cars') }}">Выбрать автомобиль</a>
+                {% if not user %}
+                    <a class="btn btn--ghost" href="{{ url_for('register') }}">Создать аккаунт</a>
+                {% endif %}
+            </div>
+            <dl class="hero__facts">
+                <div><dt>14</dt><dd>автомобилей в парке</dd></div>
+                <div><dt>3</dt><dd>класса на выбор</dd></div>
+                <div><dt>24/7</dt><dd>приём заявок</dd></div>
+            </dl>
+        </div>
+        <div class="hero__gallery">
+            <img src="{{ url_for('static', filename='img/cars/mercedes-e.jpg') }}" alt="Mercedes-Benz E-Class">
+            <img src="{{ url_for('static', filename='img/cars/mazda-cx5.jpg') }}" alt="Mazda CX-5">
+            <img src="{{ url_for('static', filename='img/cars/kia-riox.jpg') }}" alt="Kia Rio X">
+        </div>
+    </div>
+</section>
+
+<section class="section wrap">
+    <div class="section__head">
+        <h2>Классы автомобилей</h2>
+        <p>От компактных городских машин до представительских седанов и минивэнов.</p>
+    </div>
+    <div class="class-grid">
+        <a class="class-card" href="{{ url_for('cars', **{'class': 'эконом'}) }}">
+            <span class="class-card__label">эконом</span>
+            <strong>Для города каждый день</strong>
+            <span>Kia Rio X, Hyundai Bayon, Volkswagen T-Cross — от 2 600 ₽ в сутки.</span>
+        </a>
+        <a class="class-card" href="{{ url_for('cars', **{'class': 'комфорт'}) }}">
+            <span class="class-card__label">комфорт</span>
+            <strong>Поездки семьёй и с комфортом</strong>
+            <span>Кроссоверы и минивэны с автоматической коробкой — от 3 900 ₽ в сутки.</span>
+        </a>
+        <a class="class-card" href="{{ url_for('cars', **{'class': 'бизнес'}) }}">
+            <span class="class-card__label">бизнес</span>
+            <strong>Деловые встречи и торжества</strong>
+            <span>Mercedes-Benz, Geely Monjaro, Hongqi HQ9 — от 8 500 ₽ в сутки.</span>
+        </a>
+    </div>
+</section>
+
+<section class="section wrap">
+    <div class="section__head section__head--row">
+        <div>
+            <h2>Из бизнес-класса</h2>
+            <p>Самые востребованные машины этого сезона.</p>
+        </div>
+        <a class="link-arrow" href="{{ url_for('cars') }}">Весь парк</a>
+    </div>
+    <div class="cars-grid">
+        {% for car in top %}
+            <article class="car-card">
+                <a href="{{ url_for('car', car_id=car['id']) }}" class="car-card__media">
+                    <img src="{{ url_for('static', filename='img/cars/' + car['image']) }}" alt="{{ car['name'] }}">
+                </a>
+                <div class="car-card__body">
+                    <div class="car-card__title">
+                        <h3><a href="{{ url_for('car', car_id=car['id']) }}">{{ car['name'] }}</a></h3>
+                        <span class="tag">{{ car['body_type'] }}</span>
+                    </div>
+                    <p class="muted">{{ car['specs'] }}</p>
+                    <div class="car-card__foot">
+                        <span class="price">{{ car['price']|money }}<small>/сутки</small></span>
+                        <a class="btn btn--small" href="{{ url_for('car', car_id=car['id']) }}">Забронировать</a>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section wrap" id="steps">
+    <div class="section__head">
+        <h2>Как оформить заявку</h2>
+        <p>Регистрация занимает минуту, ответ администратора приходит в личный кабинет.</p>
+    </div>
+    <ol class="steps">
+        <li>
+            <span class="steps__num">01</span>
+            <h3>Зарегистрируйтесь</h3>
+            <p>Логин, пароль, ФИО, телефон и почта — этого достаточно для создания аккаунта.</p>
+        </li>
+        <li>
+            <span class="steps__num">02</span>
+            <h3>Выберите машину</h3>
+            <p>Фильтруйте парк по классу и типу кузова, сравнивайте цены и характеристики.</p>
+        </li>
+        <li>
+            <span class="steps__num">03</span>
+            <h3>Отправьте заявку</h3>
+            <p>Укажите дату и время аренды, способ получения и оплаты. Администратор подтвердит бронь.</p>
+        </li>
+    </ol>
+</section>
+{% endblock %}
