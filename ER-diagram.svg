@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1120" height="720" fill="#f6f7f8"/>
+  <text x="40" y="52" font-size="24" font-weight="700" fill="#1b1f24">ER-диаграмма базы данных «АвтоЗаказ»</text>
+  <text x="40" y="76" font-size="13" fill="#7a838e">users 1—N applications N—1 cars</text>
+
+  <!-- users -->
+  <g>
+    <rect x="40" y="110" width="280" height="250" rx="12" fill="#fff" stroke="#e3e6ea"/>
+    <rect x="40" y="110" width="280" height="42" rx="12" fill="#1b1f24"/>
+    <rect x="40" y="140" width="280" height="12" fill="#1b1f24"/>
+    <text x="60" y="138" font-size="15" font-weight="700" fill="#fff">users — пользователи</text>
+    <text x="60" y="180" font-size="13" fill="#1b1f24" font-weight="700">PK  id INTEGER</text>
+    <text x="60" y="208" font-size="13" fill="#4a525c">      login TEXT UNIQUE</text>
+    <text x="60" y="236" font-size="13" fill="#4a525c">      password_hash TEXT</text>
+    <text x="60" y="264" font-size="13" fill="#4a525c">      fio TEXT</text>
+    <text x="60" y="292" font-size="13" fill="#4a525c">      phone TEXT</text>
+    <text x="60" y="320" font-size="13" fill="#4a525c">      email TEXT UNIQUE</text>
+    <text x="60" y="348" font-size="13" fill="#4a525c">      is_admin INTEGER · created_at TEXT</text>
+  </g>
+
+  <!-- cars -->
+  <g>
+    <rect x="800" y="110" width="280" height="250" rx="12" fill="#fff" stroke="#e3e6ea"/>
+    <rect x="800" y="110" width="280" height="42" rx="12" fill="#1b1f24"/>
+    <rect x="800" y="140" width="280" height="12" fill="#1b1f24"/>
+    <text x="820" y="138" font-size="15" font-weight="700" fill="#fff">cars — автомобили</text>
+    <text x="820" y="180" font-size="13" fill="#1b1f24" font-weight="700">PK  id INTEGER</text>
+    <text x="820" y="208" font-size="13" fill="#4a525c">      name TEXT</text>
+    <text x="820" y="236" font-size="13" fill="#4a525c">      car_class TEXT</text>
+    <text x="820" y="264" font-size="13" fill="#4a525c">      body_type TEXT</text>
+    <text x="820" y="292" font-size="13" fill="#4a525c">      price INTEGER</text>
+    <text x="820" y="320" font-size="13" fill="#4a525c">      image · specs · description</text>
+  </g>
+
+  <!-- applications -->
+  <g>
+    <rect x="370" y="230" width="380" height="330" rx="12" fill="#fff" stroke="#e3e6ea"/>
+    <rect x="370" y="230" width="380" height="42" rx="12" fill="#c9761a"/>
+    <rect x="370" y="260" width="380" height="12" fill="#c9761a"/>
+    <text x="390" y="258" font-size="15" font-weight="700" fill="#fff">applications — заявки</text>
+    <text x="390" y="300" font-size="13" fill="#1b1f24" font-weight="700">PK  id INTEGER</text>
+    <text x="390" y="328" font-size="13" fill="#b3342c" font-weight="700">FK  user_id → users.id</text>
+    <text x="390" y="356" font-size="13" fill="#b3342c" font-weight="700">FK  car_id → cars.id</text>
+    <text x="390" y="384" font-size="13" fill="#4a525c">      start_at TEXT (дата и время)</text>
+    <text x="390" y="412" font-size="13" fill="#4a525c">      pickup TEXT (самовывоз / доставка)</text>
+    <text x="390" y="440" font-size="13" fill="#4a525c">      address TEXT NULL</text>
+    <text x="390" y="468" font-size="13" fill="#4a525c">      payment TEXT</text>
+    <text x="390" y="496" font-size="13" fill="#4a525c">      status TEXT DEFAULT 'Новая'</text>
+    <text x="390" y="524" font-size="13" fill="#4a525c">      created_at TEXT</text>
+  </g>
+
+  <!-- links -->
+  <g stroke="#7a838e" stroke-width="2" fill="none">
+    <path d="M320 250 H370"/>
+    <path d="M750 250 H800"/>
+  </g>
+  <text x="330" y="242" font-size="12" fill="#4a525c">1</text>
+  <text x="348" y="270" font-size="12" fill="#4a525c">N</text>
+  <text x="760" y="242" font-size="12" fill="#4a525c">1</text>
+  <text x="778" y="270" font-size="12" fill="#4a525c">N</text>
+
+  <g>
+    <rect x="370" y="600" width="380" height="82" rx="12" fill="#fdf3e6" stroke="#f1dcc0"/>
+    <text x="390" y="628" font-size="13" fill="#a35f12" font-weight="700">Статусы заявки</text>
+    <text x="390" y="650" font-size="12.5" fill="#4a525c">Новая → Подтверждена → Выполнена</text>
+    <text x="390" y="670" font-size="12.5" fill="#4a525c">Отклонена — при отказе в аренде</text>
+  </g>
+</svg>
