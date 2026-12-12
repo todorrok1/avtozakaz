@@ -1,7 +1,7 @@
 import os
 import re
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from flask import (Flask, flash, g, redirect, render_template, request,
                    session, url_for)
@@ -116,6 +116,25 @@ def init_db():
                    'VALUES (?, ?, ?, ?, ?, 1, ?)',
                    ('Admin26', generate_password_hash('Demo20'), 'Администратор портала',
                     '8(900)000-00-00', 'admin@avtozakaz.ru', now()))
+
+    cur = db.execute('SELECT COUNT(*) FROM users WHERE is_admin = 0')
+    if cur.fetchone()[0] == 0:
+        db.execute('INSERT INTO users (login, password_hash, fio, phone, email, is_admin, created_at) '
+                   'VALUES (?, ?, ?, ?, ?, 0, ?)',
+                   ('client26', generate_password_hash('Client2026'), 'Смирнова Ольга Петровна',
+                    '8(921)456-78-90', 'olga@mail.ru', now()))
+        client_id = db.execute('SELECT id FROM users WHERE login = ?', ('client26',)).fetchone()[0]
+        day = timedelta(days=3)
+        first = (datetime.now() + day).strftime('%Y-%m-%dT%H:%M')
+        second = (datetime.now() + day * 4).strftime('%Y-%m-%dT%H:%M')
+        db.execute('INSERT INTO applications (user_id, car_id, start_at, pickup, address, payment, status, created_at) '
+                   'VALUES (?, (SELECT id FROM cars WHERE name = ?), ?, ?, ?, ?, ?, ?)',
+                   (client_id, 'Mazda CX-5', first, 'Доставка по адресу',
+                    'Москва, ул. Тверская, 8', 'СБП', 'Подтверждена', now()))
+        db.execute('INSERT INTO applications (user_id, car_id, start_at, pickup, address, payment, status, created_at) '
+                   'VALUES (?, (SELECT id FROM cars WHERE name = ?), ?, ?, ?, ?, ?, ?)',
+                   (client_id, 'Kia Rio X', second, 'Самовывоз из пункта выдачи',
+                    None, 'Банковская карта', 'Новая', now()))
     db.commit()
     db.close()
 
