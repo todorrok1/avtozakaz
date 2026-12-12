@@ -20,12 +20,6 @@
 
 ![Заявка](docs/06-zayavka.png)
 
-Личный кабинет и админ-панель
-
-![Кабинет](docs/05-kabinet.png)
-
-![Админ-панель](docs/07-admin.png)
-
 Мобильная версия
 
 <img src="docs/08-mobilnaya.png" width="300" alt="Мобильная версия">
